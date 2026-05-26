@@ -6,7 +6,13 @@ const connectDB = require("./db/oracle");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://paichaicpos.vercel.app"
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 /* 기본 확인 */
